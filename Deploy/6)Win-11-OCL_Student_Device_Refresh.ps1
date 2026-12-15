@@ -55,12 +55,12 @@ If ($BiosPassState.PasswordState -eq 0) {
     }
     Else {
         Write-Host -ForegroundColor Green "Bios_Pass.txt found."
-        
+
         Write-Host -ForegroundColor Green "Setting BIOS Password"
         $setPw = Get-WmiObject -Namespace root/wmi -Class Lenovo_setBiosPassword
         $BiosPWStatus = $setPw.SetBiosPassword("pap,$Passkey,$Passkey,ascii,us")
         If ($BiosPWStatus.Return -eq "Success") {
-            Write-Host -ForegroundColor white -BackgroundColor Green "BIOS Password set successfully." 
+            Write-Host -ForegroundColor white -BackgroundColor Green "BIOS Password set successfully."
         }
         Else {
             Write-Host -ForegroundColor Red "Failed to set BIOS Password. Error code: $($BiosPWStatus.Return)"
@@ -69,7 +69,7 @@ If ($BiosPassState.PasswordState -eq 0) {
             Exit
         }
     }
-    
+
 }
 Else {
     Write-Host -ForegroundColor Yellow "BIOS Password already set, skipping..."
@@ -195,10 +195,10 @@ $OOBECMD = @'
 # Prompt for setting Lenovo Asset Tag
 start /wait powershell.exe -NoL -ExecutionPolicy Bypass -F C:\Windows\Setup\Scripts\set-lenovoassettag.ps1
 
-# Below a PS session for debug and testing in system context, # when not needed 
+# Below a PS session for debug and testing in system context, # when not needed
 # start /wait powershell.exe -NoL -ExecutionPolicy Bypass
 
-exit 
+exit
 '@
 $OOBECMD | Out-File -FilePath 'C:\Windows\Setup\scripts\oobe.cmd' -Encoding ascii -Force
 
@@ -228,13 +228,13 @@ $UnattendXml = @'
 </unattend>
 '@
 
-if (-NOT (Test-Path 'C:\Windows\Panther')) {
-    New-Item -Path 'C:\Windows\Panther'-ItemType Directory -Force -ErrorAction Stop | Out-Null
-}
+#if (-NOT (Test-Path 'C:\Windows\Panther')) {
+#    New-Item -Path 'C:\Windows\Panther'-ItemType Directory -Force -ErrorAction Stop | Out-Null
+#}
 
-$Panther = 'C:\Windows\Panther'
-$UnattendPath = "$Panther\Unattend.xml"
-$UnattendXml | Out-File -FilePath $UnattendPath -Encoding utf8 -Width 2000 -Force
+#$Panther = 'C:\Windows\Panther'
+#$UnattendPath = "$Panther\Unattend.xml"
+#$UnattendXml | Out-File -FilePath $UnattendPath -Encoding utf8 -Width 2000 -Force
 
 Write-Host "Copying USB Drive Scripts"
 Copy-Item X:\sources\ C:\OSDCloud\ -Recurse -Force
